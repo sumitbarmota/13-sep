@@ -1,0 +1,87 @@
+Problem 1: Best-Performing Team
+
+
+import java.util.Scanner;
+
+public class DSA_Assignment_Problem1 {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int N = in.nextInt(); // number of teams
+        int M = in.nextInt(); // number of players per team
+
+        int maxSum = Integer.MIN_VALUE;
+        int bestTeam = 0;
+
+        for (int i = 0; i < N; i++) {
+            int sum = 0;
+            for (int j = 0; j < M; j++) {
+                sum += in.nextInt();
+            }
+            if (sum > maxSum) {
+                maxSum = sum;
+                bestTeam = i;
+            }
+        }
+
+        System.out.println(bestTeam);
+        in.close();
+    }
+}
+
+
+ Problem 2: Diagonal Sums of the Chessboard
+
+
+import java.util.Scanner;
+
+public class DSA_Assignment_Problem2 {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int N = in.nextInt(); // size of the matrix
+
+        int mainDiagonal = 0;
+        int secondaryDiagonal = 0;
+
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                int val = in.nextInt();
+                if (i == j) mainDiagonal += val;
+                if (i + j == N - 1) secondaryDiagonal += val;
+            }
+        }
+
+        System.out.println(mainDiagonal + " " + secondaryDiagonal);
+        in.close();
+    }
+}
+
+
+ Problem 3: Mirror Matrix
+
+
+import java.util.Scanner;
+
+public class DSA_Assignment_Problem3 {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int N = in.nextInt(); // rows
+        int M = in.nextInt(); // columns
+
+        int[][] matrix = new int[N][M];
+
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < M; j++) {
+                matrix[i][j] = in.nextInt();
+            }
+        }
+
+        for (int i = 0; i < N; i++) {
+            for (int j = M - 1; j >= 0; j--) {
+                System.out.print(matrix[i][j] + " ");
+            }
+            System.out.println();
+        }
+
+        in.close();
+    }
+}
